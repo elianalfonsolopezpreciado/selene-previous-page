@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Selene para Educadores — Guías, plan de estudios y recursos para enseñar programación en español.">
+  <title>Educadores — Selene</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+  <style>
+    .hero-edu { background:linear-gradient(135deg,#4A90E2 0%,#2B6CB0 100%); color:#fff; padding:4rem 1.5rem; text-align:center; }
+    .hero-edu h1 { font-size:clamp(1.8rem,5vw,3rem); font-weight:800; margin-bottom:.5rem; }
+    .testimonial { background:var(--surface); border-left:4px solid var(--accent); border-radius:0 var(--radius-lg) var(--radius-lg) 0; padding:1.25rem 1.5rem; margin-bottom:1rem; box-shadow:var(--shadow-sm); }
+    .testimonial p { color:var(--text); font-style:italic; margin-bottom:.5rem; }
+    .testimonial cite { color:var(--text-muted); font-size:.85rem; }
+    .dl-card { border:2px dashed var(--border); border-radius:var(--radius-lg); padding:1.25rem; display:flex; align-items:center; gap:1rem; cursor:pointer; transition:all var(--transition); }
+    .dl-card:hover { border-color:var(--accent); background:rgba(74,144,226,.05); }
+    .compare-highlight { background:rgba(74,144,226,.1); }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="nav-brand" href="index.html"><img class="luna-icon" src="2.png" alt="Logo Luna"><span class="nav-logo-text">S<span>ELENE</span></span></a>
+  <button class="nav-toggle" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li><li><a href="curso.html">Curso</a></li><li><a href="documentacion.html">Documentación</a></li><li><a href="educadores.html" class="active">Educadores</a></li><li><a href="ninios.html">Niños</a></li><li><a href="ayuda.html">Ayuda</a></li><li><a href="descargas.html" class="nav-cta">⬇ Descargar</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<header class="hero-edu">
+  <div style="font-size:3rem;margin-bottom:.75rem;">👩‍🏫</div>
+  <h1>Selene para Educadores</h1>
+  <p style="opacity:.85;max-width:580px;margin:.5rem auto 1.5rem;">Enseña programación real sin barreras del idioma. Desde primaria hasta bachillerato.</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+    <a href="#guia-5min" class="btn btn-success">📋 Guía de 5 Minutos</a>
+    <a href="descargas.html" class="btn" style="background:rgba(255,255,255,.2);color:#fff;border:2px solid rgba(255,255,255,.4);">⬇ Descargar Selene</a>
+  </div>
+</header>
+
+<!-- Por qué Selene -->
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">¿Por qué Selene reduce la frustración?</h2>
+    <p class="section-subtitle">Los estudios muestran que enseñar programación en el idioma nativo del estudiante acelera la comprensión hasta 3x.</p>
+    <div class="grid-3">
+      <div class="card"><span class="card-icon">🧠</span><h3>Menos carga cognitiva</h3><p>Los estudiantes pueden pensar en la lógica, no en traducir palabras clave. <code>si</code> es más intuitivo que <code>if</code>.</p></div>
+      <div class="card"><span class="card-icon">😊</span><h3>Errores amigables</h3><p>Los mensajes de error están en español y son descriptivos. "Error en línea 3: falta cerrar comillas" — no crípticos.</p></div>
+      <div class="card"><span class="card-icon">🚀</span><h3>Resultados rápidos</h3><p>En 20 minutos un estudiante puede escribir su primer programa funcional. La motivación sube inmediatamente.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Guía 5 minutos -->
+<section id="guia-5min" class="section">
+  <div class="container-narrow">
+    <h2 class="section-title">⏱ Guía de 5 Minutos para Empezar</h2>
+    <p class="section-subtitle">Sigue estos pasos y tendrás tu primera clase lista en menos de 10 minutos.</p>
+    <div class="week-grid">
+      <div class="week-card"><h4>Paso 1 — Descarga e Instala (2 min)</h4><p>Descarga el instalador desde <a href="descargas.html">descargas.html</a>, ejecútalo y abre el IDE Luna Wizard. No requiere configuración adicional.</p></div>
+      <div class="week-card" style="border-left-color:var(--success);"><h4>Paso 2 — Tu Primera Demostración (1 min)</h4><p>Escribe <code>muestra "¡Hola, clase!"</code> y presiona Ejecutar. Ver resultados instantáneos genera entusiasmo inmediato.</p></div>
+      <div class="week-card" style="border-left-color:var(--warning);"><h4>Paso 3 — Pregunta y Responde (1 min)</h4><p>Activa el modo SysBásico: <code>usa sysbasico.</code> y usa <code>pregunta "¿Tu nombre?"</code>. Pide a un estudiante que pruebe en su computadora.</p></div>
+      <div class="week-card" style="border-left-color:var(--entusiasta,#F5A623);border-left-color:#F5A623;"><h4>Paso 4 — Asigna el Curso Online (1 min)</h4><p>Comparte el link de <a href="curso.html">curso.html</a>. Los estudiantes pueden practicar desde casa con el sandbox sin instalar nada.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Plan de estudios 4 semanas -->
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">📅 Plan de Estudios Sugerido — 4 Semanas</h2>
+    <p class="section-subtitle">Diseñado para 2 horas de clase por semana. Adaptable a tu ritmo.</p>
+    <div class="week-grid">
+      <div class="week-card">
+        <h4>🟢 Semana 1 — Fundamentos</h4>
+        <p><strong>Temas:</strong> Qué es un programa, instalar Selene, muestra/di, variables básicas (toma/let).<br><strong>Proyecto:</strong> "Mi tarjeta digital" — el estudiante muestra su nombre y edad.</p>
+      </div>
+      <div class="week-card">
+        <h4>🔵 Semana 2 — Control y Listas</h4>
+        <p><strong>Temas:</strong> Condicionales (si/sino), listas, bucles (para/mientras).<br><strong>Proyecto:</strong> "Calculadora de calificaciones" — input de nota, muestra aprobado/reprobado.</p>
+      </div>
+      <div class="week-card">
+        <h4>🟡 Semana 3 — Funciones y Mapas</h4>
+        <p><strong>Temas:</strong> Define funciones, mapas (diccionarios), manejo básico de errores.<br><strong>Proyecto:</strong> "Agenda de contactos" — guardar y buscar nombres y teléfonos.</p>
+      </div>
+      <div class="week-card">
+        <h4>🟣 Semana 4 — Proyectos y Magia</h4>
+        <p><strong>Temas:</strong> Subsistema Magia (gráficos), clases básicas, proyecto libre.<br><strong>Proyecto Final:</strong> Cada estudiante presenta su proyecto original.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Comparativa -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">🔍 Selene vs Otras Opciones</h2>
+    <p class="section-subtitle">¿Por qué elegir Selene sobre otras herramientas de enseñanza?</p>
+    <div style="overflow-x:auto;">
+      <table class="ref-table" style="min-width:600px;">
+        <thead>
+          <tr>
+            <th>Característica</th>
+            <th class="compare-highlight">✅ Selene</th>
+            <th>🟨 Scratch</th>
+            <th>🟦 Python</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Idioma</td><td class="compare-highlight"><strong>Español nativo</strong></td><td>Visual (bloques)</td><td>Inglés</td></tr>
+          <tr><td>Curva de aprendizaje</td><td class="compare-highlight">Muy baja</td><td>Mínima</td><td>Media-alta</td></tr>
+          <tr><td>Código de texto real</td><td class="compare-highlight">✅ Sí</td><td>❌ No (bloques)</td><td>✅ Sí</td></tr>
+          <tr><td>Transición a Python</td><td class="compare-highlight">✅ Directa</td><td>❌ No</td><td>— Ya es Python</td></tr>
+          <tr><td>Módulo gráfico integrado</td><td class="compare-highlight">✅ Luna Magia</td><td>✅ Sí</td><td>🟨 Extra (turtle)</td></tr>
+          <tr><td>Errores en español</td><td class="compare-highlight">✅ Siempre</td><td>✅ Sí</td><td>❌ En inglés</td></tr>
+          <tr><td>Instalación</td><td class="compare-highlight">Un ejecutable</td><td>Navegador</td><td>Media</td></tr>
+          <tr><td>Offline</td><td class="compare-highlight">✅ Completo</td><td>🟨 Parcial</td><td>✅ Sí</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonios -->
+<section class="section section-alt">
+  <div class="container-narrow">
+    <h2 class="section-title">💬 Lo que dicen los Educadores</h2>
+    <div class="testimonial"><p>"Mis alumnos de 4to año mostraron resultados en la primera sesión. El hecho de que todo esté en español eliminó muchas de las preguntas sobre 'qué significa esto'."</p><cite>— María G., Docente de Informática, Secundaria</cite></div>
+    <div class="testimonial"><p>"Lo que más me gusta es que el código se parece al pseudocódigo que ya enseñábamos. La transición a Selene fue natural."</p><cite>— Carlos R., Coordinador de STEM, Primaria</cite></div>
+    <div class="testimonial"><p>"Los niños que antes decían 'la programación no es para mí' ahora escriben sus propios programas. El idioma hace toda la diferencia."</p><cite>— Laura M., Maestra de Computación</cite></div>
+    <p style="text-align:center;color:var(--text-muted);font-size:.9rem;margin-top:1rem;">* Testimonios ilustrativos. Si usas Selene con tus alumnos, ¡comparte tu experiencia!</p>
+  </div>
+</section>
+
+<!-- Recursos descargables -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">📥 Recursos para Educadores</h2>
+    <p class="section-subtitle">Plantillas listas para usar en tu clase. Descarga, adapta y enseña.</p>
+    <div class="grid-2">
+      <div class="dl-card"><span style="font-size:2rem;">📄</span><div><h4 style="margin-bottom:.25rem;">Plantilla Semana 1</h4><p style="color:var(--text-muted);font-size:.88rem;">Actividades y ejercicios para la primera semana de Selene.</p><span class="badge badge-available" style="margin-top:.5rem;">Disponible</span></div></div>
+      <div class="dl-card"><span style="font-size:2rem;">📝</span><div><h4 style="margin-bottom:.25rem;">Rúbrica de Evaluación</h4><p style="color:var(--text-muted);font-size:.88rem;">Evalúa el progreso de tus estudiantes con criterios claros.</p><span class="badge badge-available" style="margin-top:.5rem;">Disponible</span></div></div>
+      <div class="dl-card"><span style="font-size:2rem;">🧩</span><div><h4 style="margin-bottom:.25rem;">Ejercicios por Módulo</h4><p style="color:var(--text-muted);font-size:.88rem;">20 ejercicios prácticos para cada módulo del curso.</p><span class="badge badge-soon" style="margin-top:.5rem;">Próximamente</span></div></div>
+      <div class="dl-card"><span style="font-size:2rem;">🖼</span><div><h4 style="margin-bottom:.25rem;">Presentación Introductoria</h4><p style="color:var(--text-muted);font-size:.88rem;">Slides para presentar Selene a tus estudiantes el primer día.</p><span class="badge badge-soon" style="margin-top:.5rem;">Próximamente</span></div></div>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <p style="color:var(--text-muted);">¿Tienes recursos propios que quieras compartir con la comunidad? <a href="ayuda.html">Contáctanos</a>.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand"><div class="logo">🌙 Selene</div><p>Lenguaje de programación en español para todos.</p></div>
+    <div class="footer-col"><h4>Recursos</h4><ul><li><a href="curso.html">Curso Interactivo</a></li><li><a href="documentacion.html">Documentación</a></li><li><a href="ninios.html">Para Niños</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Selene — SELENE: Structured Easy Language for Expressive Natural Encoding</p></div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

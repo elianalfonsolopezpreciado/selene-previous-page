@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Documentación completa de Selene 2.0 — Variables, control de flujo, funciones, clases, gráficos y más.">
+  <title>Documentación — Selene 2.0</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="nav-brand" href="index.html">
+    <img class="luna-icon" src="2.png" alt="Logo Luna">
+    <span class="nav-logo-text">S<span>ELENE</span></span>
+  </a>
+  <button class="nav-toggle" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="curso.html">Curso</a></li>
+    <li><a href="documentacion.html" class="active">Documentación</a></li>
+    <li><a href="educadores.html">Educadores</a></li>
+    <li><a href="ninios.html">Niños</a></li>
+    <li><a href="ayuda.html">Ayuda</a></li>
+    <li><a href="descargas.html" class="nav-cta">⬇ Descargar</a></li>
+  </ul>
+</nav>
+
+<!-- Hero docs -->
+<header style="background:linear-gradient(135deg,#1E2A3A,#344B60);color:#fff;padding:2.5rem 1.5rem;text-align:center;">
+  <h1 style="font-size:2.2rem;font-weight:800;">📖 Documentación Selene 2.0</h1>
+  <p style="opacity:.8;max-width:500px;margin:.5rem auto 0;">Referencia completa del lenguaje. Programación para todos — desde 7 hasta 99+ años.</p>
+</header>
+
+<!-- Layout docs -->
+<div class="docs-layout">
+
+  <!-- Sidebar -->
+  <aside class="docs-sidebar" role="navigation" aria-label="Navegación de documentación">
+    <h3>Inicio</h3>
+    <a href="#intro">Introducción</a>
+    <a href="#instalacion">Instalación</a>
+    <a href="#filosofia">Filosofía</a>
+
+    <h3>Fundamentos</h3>
+    <a href="#modos">Modos de Ejecución</a>
+    <a href="#variables">Variables y Tipos</a>
+    <a href="#flujo">Control de Flujo</a>
+    <a href="#bucles">Bucles</a>
+
+    <h3>Estructuras</h3>
+    <a href="#funciones">Funciones</a>
+    <a href="#clases">Clases y Herencia</a>
+    <a href="#errores">Manejo de Errores</a>
+
+    <h3>Datos</h3>
+    <a href="#listas">Listas</a>
+    <a href="#mapas">Mapas</a>
+    <a href="#comprension">Listas por Comprensión</a>
+    <a href="#archivos">Archivos</a>
+
+    <h3>Módulos</h3>
+    <a href="#importaciones">Importaciones</a>
+    <a href="#magia">Subsistema Magia</a>
+    <a href="#operadores">Operadores</a>
+    <a href="#comandos">Comandos Especiales</a>
+
+    <h3>Referencia</h3>
+    <a href="#tabla">Tabla de Referencia</a>
+    <a href="#acerca">Acerca de Selene</a>
+  </aside>
+
+  <!-- Contenido -->
+  <article class="docs-content">
+
+    <!-- 1. INTRODUCCIÓN -->
+    <section id="intro">
+      <h1>Selene 2.0 — Documentación Oficial</h1>
+      <p>Selene es un lenguaje de programación diseñado íntegramente en español, pensado para ser accesible, expresivo y poderoso. Funciona sobre un intérprete basado en Python, lo que le otorga la robustez del ecosistema Python con la simplicidad de la sintaxis en tu idioma.</p>
+      <div class="info-box note"><span class="info-box-icon">📘</span><div class="info-box-body"><p><strong>Filosofía:</strong> "Programación para todos — desde los 7 hasta los 99+ años". Selene elimina la barrera del idioma y simplifica los conceptos sin sacrificar el poder expresivo.</p></div></div>
+    </section>
+
+    <section id="instalacion">
+      <h2>Instalación</h2>
+      <p>Selene está disponible actualmente para <strong>Windows</strong>. La instalación es sencilla:</p>
+      <ol>
+        <li>Descarga el instalador desde la <a href="descargas.html">página de descargas</a>.</li>
+        <li>Ejecuta el instalador <code>Selene-Setup.exe</code> y sigue los pasos.</li>
+        <li>Abre el <strong>Luna Wizard IDE</strong> desde el escritorio.</li>
+        <li>¡Listo! Escribe <code>muestra "Hola"</code> y presiona Ejecutar.</li>
+      </ol>
+    </section>
+
+    <section id="filosofia">
+      <h2>Filosofía</h2>
+      <p>Selene nació de una pregunta simple: <em>¿Por qué aprender a programar debe empezar con aprender inglés?</em> Muchos estudiantes se frustran no con la lógica de la programación, sino con los términos en otro idioma.</p>
+      <p>Con Selene, el código se <strong>lee como instrucciones naturales en español</strong>. Esto reduce la carga cognitiva y permite que el aprendizaje se centre en los conceptos reales.</p>
+    </section>
+
+    <!-- 2. MODOS -->
+    <section id="modos">
+      <h2>Modos de Ejecución</h2>
+      <p>Selene puede ejecutarse de varias formas:</p>
+
+      <h3>REPL Interactivo</h3>
+      <p>Abre una terminal y escribe <code>selene</code>. Escribe código línea a línea y ve los resultados al instante.</p>
+      <pre class="code-block">$ selene
+Selene 2.0 > muestra "Hola"
+Hola
+Selene 2.0 > toma x = 5 + 3
+Selene 2.0 > muestra x
+8</pre>
+
+      <h3>Scripts .se</h3>
+      <p>Guarda tu código en un archivo con extensión <code>.se</code> y ejecútalo:</p>
+      <pre class="code-block">$ selene mi_programa.se</pre>
+
+      <h3>IDE Luna Wizard</h3>
+      <p>Entorno gráfico incluido con editor, consola y visualizador Magia. Ideal para principiantes.</p>
+
+      <h3>Modo SysBásico</h3>
+      <pre class="code-block"><span class="kw">usa</span> sysbasico.
+<span class="fn">di</span> <span class="str">"Hola Mundo"</span>
+<span class="fn">pregunta</span> <span class="str">"¿Cómo te llamas?"</span>
+<span class="kw">guarda</span> nombre <span class="kw">en</span> respuesta
+<span class="fn">di</span> <span class="str">"Encantado,"</span>, respuesta</pre>
+
+      <h3>Modo Magia</h3>
+      <pre class="code-block"><span class="kw">usa</span> magia
+<span class="fn">dibuja</span> un circulo azul dimension <span class="num">50</span></pre>
+
+      <h3>Modo Avanzado</h3>
+      <pre class="code-block"><span class="kw">usa</span> avanzado
+<span class="cmt"># Habilita clases completas, herencia y manejo de errores estricto</span></pre>
+    </section>
+
+    <!-- 3. VARIABLES -->
+    <section id="variables">
+      <h2>Variables y Tipos</h2>
+      <h3>Declaración</h3>
+      <pre class="code-block"><span class="kw">toma</span> entero  = <span class="num">42</span>
+<span class="kw">toma</span> flotante = <span class="num">3.14</span>
+<span class="kw">toma</span> cadena   = <span class="str">"Hola Selene"</span>
+<span class="kw">toma</span> booleano = <span class="kw">verdadero</span>   <span class="cmt"># o falso</span>
+<span class="kw">let</span>  x = <span class="num">10</span>          <span class="cmt"># alias de toma</span></pre>
+
+      <h3>Listas</h3>
+      <pre class="code-block"><span class="kw">lista</span> numeros = <span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>
+<span class="fn">muestra</span> numeros[<span class="num">0</span>]    <span class="cmt"># 1</span>
+<span class="fn">muestra</span> numeros[-<span class="num">1</span>]   <span class="cmt"># 5 (último)</span></pre>
+
+      <h3>Mapas (Diccionarios)</h3>
+      <pre class="code-block"><span class="kw">mapa</span> usuario = <span class="str">"nombre"</span>: <span class="str">"Juan"</span>, <span class="str">"edad"</span>: <span class="num">30</span>
+
+<span class="cmt"># Acceso por corchetes o punto</span>
+<span class="fn">muestra</span> usuario[<span class="str">"nombre"</span>]   <span class="cmt"># Juan</span>
+<span class="fn">muestra</span> usuario.edad         <span class="cmt"># 30</span>
+
+<span class="cmt"># Métodos de mapa</span>
+<span class="fn">muestra</span> usuario.claves()     <span class="cmt"># ["nombre", "edad"]</span>
+<span class="fn">muestra</span> usuario.valores()    <span class="cmt"># ["Juan", 30]</span>
+<span class="fn">muestra</span> usuario.existe(<span class="str">"edad"</span>)  <span class="cmt"># verdadero</span></pre>
+    </section>
+
+    <!-- 4. FLUJO -->
+    <section id="flujo">
+      <h2>Control de Flujo</h2>
+      <h3>Condicionales</h3>
+      <pre class="code-block"><span class="kw">si</span> temperatura > <span class="num">30</span>:
+    <span class="fn">muestra</span> <span class="str">"Hace calor"</span>
+<span class="kw">sino si</span> temperatura > <span class="num">20</span>:
+    <span class="fn">muestra</span> <span class="str">"Temperatura agradable"</span>
+<span class="kw">sino</span>:
+    <span class="fn">muestra</span> <span class="str">"Hace frío"</span></pre>
+    </section>
+
+    <section id="bucles">
+      <h2>Bucles</h2>
+      <pre class="code-block"><span class="cmt"># Mientras</span>
+<span class="kw">toma</span> i = <span class="num">0</span>
+<span class="kw">mientras</span> i < <span class="num">5</span>:
+    <span class="fn">muestra</span> i
+    <span class="kw">aumenta</span> i <span class="kw">en</span> <span class="num">1</span>
+
+<span class="cmt"># Repite N veces</span>
+<span class="kw">repite</span> <span class="num">3</span>:
+    <span class="fn">muestra</span> <span class="str">"¡Hola!"</span>
+
+<span class="cmt"># Para en rango(inicio, fin, paso)</span>
+<span class="kw">para</span> i <span class="kw">en</span> rango(<span class="num">1</span>, <span class="num">10</span>, <span class="num">2</span>):
+    <span class="fn">muestra</span> i   <span class="cmt"># 1 3 5 7 9</span>
+
+<span class="cmt"># Para en lista</span>
+<span class="kw">para</span> color <span class="kw">en</span> colores:
+    <span class="fn">muestra</span> color
+
+<span class="cmt"># Control de bucle</span>
+<span class="kw">rompe</span>      <span class="cmt"># sale del bucle</span>
+<span class="kw">continua</span>   <span class="cmt"># siguiente iteración</span></pre>
+    </section>
+
+    <!-- 5. FUNCIONES -->
+    <section id="funciones">
+      <h2>Funciones</h2>
+      <pre class="code-block"><span class="cmt"># Definición</span>
+<span class="kw">define</span> <span class="fn">saludar</span>(nombre):
+    <span class="fn">muestra</span> <span class="str">"¡Hola,"</span>, nombre
+
+<span class="cmt"># Con retorno</span>
+<span class="kw">define</span> <span class="fn">cuadrado</span>(n):
+    <span class="kw">regresa</span> n * n
+
+<span class="cmt"># Uso</span>
+saludar(<span class="str">"Selene"</span>)
+<span class="kw">toma</span> resultado = cuadrado(<span class="num">5</span>)   <span class="cmt"># 25</span></pre>
+    </section>
+
+    <!-- 6. CLASES -->
+    <section id="clases">
+      <h2>Clases y Herencia</h2>
+      <pre class="code-block"><span class="kw">clase</span> Figura:
+    <span class="kw">define</span> <span class="fn">__inicio__</span>(color):
+        toma self.color = color
+    <span class="kw">define</span> <span class="fn">describir</span>():
+        <span class="fn">muestra</span> <span class="str">"Figura de color"</span>, self.color
+
+<span class="kw">clase</span> Circulo <span class="kw">hereda</span> Figura:
+    <span class="kw">define</span> <span class="fn">__inicio__</span>(color, radio):
+        <span class="kw">padre</span>.__inicio__(color)    <span class="cmt"># o super.__inicio__</span>
+        toma self.radio = radio
+    <span class="kw">define</span> <span class="fn">area</span>():
+        <span class="kw">regresa</span> <span class="num">3.1416</span> * self.radio ^ <span class="num">2</span>
+
+<span class="kw">toma</span> c = Circulo(<span class="str">"azul"</span>, <span class="num">5</span>)
+c.describir()
+<span class="fn">muestra</span> c.area()</pre>
+    </section>
+
+    <!-- 7. ERRORES -->
+    <section id="errores">
+      <h2>Manejo de Errores</h2>
+      <h3>Modo Normal / Avanzado</h3>
+      <pre class="code-block"><span class="kw">intenta</span>:
+    <span class="kw">toma</span> resultado = <span class="num">10</span> / <span class="num">0</span>
+<span class="kw">excepto</span>:
+    <span class="fn">muestra</span> <span class="str">"Error capturado"</span>
+<span class="kw">finalmente</span>:
+    <span class="fn">muestra</span> <span class="str">"Siempre se ejecuta"</span></pre>
+
+      <h3>SysBásico</h3>
+      <pre class="code-block"><span class="kw">prueba</span>:
+    <span class="cmt"># código que puede fallar</span>
+<span class="kw">si error</span>:
+    <span class="fn">di</span> <span class="str">"Algo salió mal"</span>
+<span class="kw">al final</span>:
+    <span class="fn">di</span> <span class="str">"Fin del bloque"</span></pre>
+      <div class="info-box tip"><span class="info-box-icon">💡</span><div class="info-box-body"><p>En modo SysBásico, los errores no detienen el programa — simplemente se reportan y la ejecución continúa. En modo avanzado, los errores sin capturar detienen el programa.</p></div></div>
+    </section>
+
+    <!-- 8. LISTAS -->
+    <section id="listas">
+      <h2>Listas</h2>
+      <pre class="code-block"><span class="kw">lista</span> nums = <span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>
+<span class="fn">muestra</span> nums[<span class="num">0</span>]        <span class="cmt"># 1</span>
+<span class="fn">muestra</span> nums.longitud() <span class="cmt"># 5</span>
+nums.agrega(<span class="num">6</span>)
+nums.quita(<span class="num">1</span>)           <span class="cmt"># elimina índice 1</span>
+
+<span class="cmt"># Iterar</span>
+<span class="kw">para</span> n <span class="kw">en</span> nums:
+    <span class="fn">muestra</span> n</pre>
+    </section>
+
+    <!-- 9. MAPAS -->
+    <section id="mapas">
+      <h2>Mapas (Diccionarios)</h2>
+      <pre class="code-block"><span class="kw">mapa</span> agenda = <span class="str">"Juan"</span>: <span class="str">"123-456"</span>, <span class="str">"Ana"</span>: <span class="str">"789-012"</span>
+
+<span class="fn">muestra</span> agenda[<span class="str">"Juan"</span>]       <span class="cmt"># 123-456</span>
+agenda[<span class="str">"Pedro"</span>] = <span class="str">"321-654"</span>  <span class="cmt"># agregar</span>
+<span class="fn">muestra</span> agenda.claves()
+<span class="fn">muestra</span> agenda.existe(<span class="str">"Ana"</span>)  <span class="cmt"># verdadero</span></pre>
+    </section>
+
+    <!-- 10. COMPRENSIÓN -->
+    <section id="comprension">
+      <h2>Listas y Mapas por Comprensión</h2>
+      <pre class="code-block"><span class="cmt"># Lista de pares</span>
+<span class="kw">lista</span> pares = x <span class="kw">para</span> x <span class="kw">en</span> rango(<span class="num">10</span>) <span class="kw">si</span> x % <span class="num">2</span> == <span class="num">0</span>
+
+<span class="cmt"># Mapa de cuadrados</span>
+<span class="kw">mapa</span> cuadrados = x: x*x <span class="kw">para</span> x <span class="kw">en</span> lista</pre>
+    </section>
+
+    <!-- 11. ARCHIVOS -->
+    <section id="archivos">
+      <h2>Manejo de Archivos</h2>
+      <pre class="code-block"><span class="cmt"># Escribir</span>
+<span class="kw">escribe</span> <span class="str">"archivo.txt"</span> = <span class="str">"Contenido del archivo"</span>
+
+<span class="cmt"># Leer</span>
+<span class="kw">lee</span> <span class="str">"archivo.txt"</span> <span class="kw">en</span> datos
+<span class="fn">muestra</span> datos
+
+<span class="cmt"># Agregar (append)</span>
+<span class="kw">registro</span> archivo.txt = <span class="str">"nueva línea"</span>
+
+<span class="cmt"># Context manager</span>
+<span class="kw">con</span> archivo <span class="str">"datos.txt"</span> <span class="kw">como</span> f:
+    f.escribe(<span class="str">"línea 1"</span>)
+    f.escribe(<span class="str">"línea 2"</span>)</pre>
+    </section>
+
+    <!-- 12. IMPORTACIONES -->
+    <section id="importaciones">
+      <h2>Importaciones</h2>
+      <pre class="code-block"><span class="cmt"># Módulo estándar de Selene</span>
+<span class="kw">de</span> módulos <span class="kw">importa</span> math
+
+<span class="cmt"># Con alias</span>
+<span class="kw">de</span> math <span class="kw">importa</span> sqrt <span class="kw">como</span> raiz
+<span class="fn">muestra</span> raiz(<span class="num">16</span>)    <span class="cmt"># 4.0</span>
+
+<span class="cmt"># Módulo propio (.se en carpeta/librerías/)</span>
+<span class="kw">importa</span> <span class="str">"mimodulo"</span></pre>
+    </section>
+
+    <!-- 13. OPERADORES -->
+    <section id="operadores">
+      <h2>Operadores</h2>
+      <h3>Matemáticos</h3>
+      <pre class="code-block"><span class="num">5</span> + <span class="num">3</span>   <span class="cmt"># suma → 8</span>
+<span class="num">10</span> - <span class="num">4</span>  <span class="cmt"># resta → 6</span>
+<span class="num">3</span> * <span class="num">4</span>   <span class="cmt"># multiplicación → 12</span>
+<span class="num">15</span> / <span class="num">4</span>  <span class="cmt"># división → 3.75</span>
+<span class="num">2</span> ^ <span class="num">8</span>   <span class="cmt"># potencia → 256</span>
+<span class="num">10</span> % <span class="num">3</span>  <span class="cmt"># módulo → 1</span></pre>
+
+      <h3>Operadores Aumentados</h3>
+      <pre class="code-block"><span class="kw">aumenta</span> x <span class="kw">en</span> <span class="num">5</span>       <span class="cmt"># x += 5</span>
+<span class="kw">reduce</span> x <span class="kw">en</span> <span class="num">3</span>        <span class="cmt"># x -= 3</span>
+<span class="kw">multiplica</span> x <span class="kw">por</span> <span class="num">2</span>   <span class="cmt"># x *= 2</span>
+<span class="kw">divide</span> x <span class="kw">entre</span> <span class="num">4</span>     <span class="cmt"># x /= 4</span></pre>
+    </section>
+
+    <!-- 14. MAGIA -->
+    <section id="magia">
+      <h2>Subsistema Gráfico — Luna Magia 🎨</h2>
+      <p>El modo Magia permite dibujar gráficos tipo "tortuga" con comandos en español.</p>
+      <pre class="code-block"><span class="kw">usa</span> magia
+
+<span class="cmt"># Figuras</span>
+<span class="fn">dibuja</span> un circulo rojo dimension <span class="num">50</span>
+<span class="fn">dibuja</span> un cuadrado azul dimension <span class="num">80</span>
+
+<span class="cmt"># Movimiento</span>
+<span class="fn">avanza</span> <span class="num">100</span>
+<span class="fn">retrocede</span> <span class="num">50</span>
+<span class="fn">gira derecha</span> <span class="num">90</span>
+<span class="fn">gira izquierda</span> <span class="num">45</span>
+
+<span class="cmt"># Lápiz</span>
+<span class="fn">sube lapiz</span>        <span class="cmt"># no dibuja al mover</span>
+<span class="fn">baja lapiz</span>        <span class="cmt"># vuelve a dibujar</span>
+<span class="fn">color</span> <span class="str">"verde"</span>
+<span class="fn">color relleno</span> <span class="str">"amarillo"</span>
+
+<span class="cmt"># Texto</span>
+<span class="fn">escribe</span> <span class="str">"¡Hola, Magia!"</span>
+<span class="fn">escribe palabra</span> hola
+<span class="fn">escribe abecedario</span>
+
+<span class="cmt"># Control</span>
+<span class="fn">limpia la pantalla</span>
+<span class="fn">inicio</span>             <span class="cmt"># regresa al centro</span>
+<span class="fn">rapidez</span> <span class="num">10</span>         <span class="cmt"># 1 (lento) a 10 (rápido)</span></pre>
+    </section>
+
+    <!-- 15. COMANDOS ESPECIALES -->
+    <section id="comandos">
+      <h2>Comandos Especiales</h2>
+      <pre class="code-block"><span class="cmt"># Entrada/Salida</span>
+<span class="fn">muestra</span> <span class="str">"texto"</span>           <span class="cmt"># mostrar en consola</span>
+<span class="kw">toma</span> nombre = <span class="fn">entrada</span>(<span class="str">"¿Nombre?"</span>)  <span class="cmt"># capturar input</span>
+<span class="fn">entrada</span> limite <span class="num">5</span>          <span class="cmt"># limitar a 5 chars</span>
+<span class="fn">espera</span> <span class="num">2</span>                  <span class="cmt"># pausa 2 segundos</span>
+
+<span class="cmt"># Operación especial</span>
+<span class="fn">suma</span> total = <span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>      <span class="cmt"># total = 6</span></pre>
+    </section>
+
+    <!-- 16. TABLA REFERENCIA -->
+    <section id="tabla">
+      <h2>Tabla de Referencia Rápida</h2>
+      <p>Equivalencias entre Selene y Python:</p>
+      <table class="ref-table">
+        <thead>
+          <tr><th>Selene</th><th>Python equivalente</th><th>Descripción</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>muestra</code> / <code>di</code></td><td><code>print()</code></td><td>Mostrar en consola</td></tr>
+          <tr><td><code>toma</code> / <code>let</code></td><td><code>=</code></td><td>Asignar variable</td></tr>
+          <tr><td><code>entrada()</code></td><td><code>input()</code></td><td>Leer del usuario</td></tr>
+          <tr><td><code>si / sino si / sino</code></td><td><code>if / elif / else</code></td><td>Condicionales</td></tr>
+          <tr><td><code>mientras</code></td><td><code>while</code></td><td>Bucle mientras</td></tr>
+          <tr><td><code>repite N</code></td><td><code>for _ in range(N)</code></td><td>Repetir N veces</td></tr>
+          <tr><td><code>para x en</code></td><td><code>for x in</code></td><td>Iterar</td></tr>
+          <tr><td><code>rango(a, b)</code></td><td><code>range(a, b)</code></td><td>Rango de números</td></tr>
+          <tr><td><code>rompe</code></td><td><code>break</code></td><td>Salir del bucle</td></tr>
+          <tr><td><code>continua</code></td><td><code>continue</code></td><td>Siguiente iteración</td></tr>
+          <tr><td><code>define fn():</code></td><td><code>def fn():</code></td><td>Definir función</td></tr>
+          <tr><td><code>regresa</code></td><td><code>return</code></td><td>Retornar valor</td></tr>
+          <tr><td><code>clase X hereda Y</code></td><td><code>class X(Y)</code></td><td>Herencia</td></tr>
+          <tr><td><code>padre / super</code></td><td><code>super()</code></td><td>Clase padre</td></tr>
+          <tr><td><code>intenta / excepto / finalmente</code></td><td><code>try / except / finally</code></td><td>Manejo errores</td></tr>
+          <tr><td><code>lista x = ...</code></td><td><code>x = [...]</code></td><td>Lista</td></tr>
+          <tr><td><code>mapa x = ...</code></td><td><code>x = {...}</code></td><td>Diccionario</td></tr>
+          <tr><td><code>verdadero / falso</code></td><td><code>True / False</code></td><td>Booleanos</td></tr>
+          <tr><td><code>aumenta x en N</code></td><td><code>x += N</code></td><td>Incrementar</td></tr>
+          <tr><td><code>reduce x en N</code></td><td><code>x -= N</code></td><td>Decrementar</td></tr>
+          <tr><td><code>usa magia</code></td><td><code>import turtle</code></td><td>Modo gráfico</td></tr>
+          <tr><td><code>de módulos importa X</code></td><td><code>import X</code></td><td>Importar módulo</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 17. ACERCA DE -->
+    <section id="acerca">
+      <h2>Acerca de Selene</h2>
+      <p>El nombre <strong>Selene</strong> es un acrónimo con doble significado:</p>
+      <div style="display:grid;gap:1rem;grid-template-columns:1fr 1fr;margin:1.5rem 0;">
+        <div class="card" style="border-left:4px solid var(--accent);">
+          <h3 style="color:var(--accent);font-size:.95rem;text-transform:uppercase;letter-spacing:.05em;">Inglés</h3>
+          <p style="font-weight:600;color:var(--primary);">Structured Easy Language for Expressive Natural Encoding</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--success);">
+          <h3 style="color:var(--success);font-size:.95rem;text-transform:uppercase;letter-spacing:.05em;">Español</h3>
+          <p style="font-weight:600;color:var(--primary);">Sistema Expansible Ligero y Entendible para Narrar Expresiones</p>
+        </div>
+      </div>
+      <p>Selene también evoca la luna — símbolo de guía nocturna, accesibilidad y belleza serena — valores que inspiran el diseño del lenguaje.</p>
+    </section>
+
+  </article>
+</div><!-- /docs-layout -->
+
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand"><div class="logo">🌙 Selene</div><p>Documentación Selene 2.0 — Siempre actualizada.</p></div>
+    <div class="footer-col"><h4>Navegación</h4><ul><li><a href="index.html">Inicio</a></li><li><a href="curso.html">Curso</a></li><li><a href="descargas.html">Descargas</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Selene — SELENE: Structured Easy Language for Expressive Natural Encoding</p></div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Selene para Niños — Aprende a programar jugando con ejemplos coloridos y retos divertidos.">
+  <title>Para Niños — Selene 🌙</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+  <style>
+    body { font-size:18px; }
+    .kids-hero { position:relative; overflow:hidden; }
+    .kids-hero h1 { font-size:clamp(2rem,7vw,3.5rem); color:var(--primary); }
+    .kids-hero p  { font-size:1.15rem; }
+    .challenge-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.25rem; }
+    .ch-1 { border-color:#F87171; }
+    .ch-2 { border-color:#FBBF24; }
+    .ch-3 { border-color:#34D399; }
+    .ch-4 { border-color:#60A5FA; }
+    .step-box { background:#fff; border-radius:var(--radius-xl); padding:1.5rem; box-shadow:var(--shadow-md); margin-bottom:1.25rem; }
+    .step-emoji { font-size:2.5rem; margin-bottom:.5rem; display:block; }
+    .prize-strip { background:linear-gradient(90deg,#FBBF24,#F59E0B); color:#78350F; border-radius:var(--radius-lg); padding:1rem 1.5rem; text-align:center; font-size:1.1rem; font-weight:700; margin:2rem 0; }
+    .try-sandbox .code-editor { font-size:1rem; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="nav-brand" href="index.html"><img class="luna-icon" src="2.png" alt="Logo Luna"><span class="nav-logo-text">S<span>ELENE</span></span></a>
+  <button class="nav-toggle" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li><li><a href="curso.html">Curso</a></li><li><a href="documentacion.html">Docs</a></li><li><a href="educadores.html">Educadores</a></li><li><a href="ninios.html" class="active">Niños</a></li><li><a href="ayuda.html">Ayuda</a></li><li><a href="descargas.html" class="nav-cta">⬇ Descargar</a></li>
+  </ul>
+</nav>
+
+<!-- Hero Niños -->
+<header class="kids-hero" style="background:linear-gradient(135deg,#FFF9C4 0%,#E8F5E9 50%,#E3F2FD 100%);padding:4rem 1.5rem;text-align:center;position:relative;overflow:hidden;">
+  <!-- Emojis flotantes decorativos -->
+  <span class="float-emoji" style="left:5%;top:20%;animation-delay:0s;">⭐</span>
+  <span class="float-emoji" style="left:90%;top:15%;animation-delay:1s;">🌈</span>
+  <span class="float-emoji" style="left:15%;top:70%;animation-delay:.5s;">🎮</span>
+  <span class="float-emoji" style="left:80%;top:65%;animation-delay:2s;">🚀</span>
+  <span class="float-emoji" style="left:50%;top:85%;animation-delay:1.5s;">🎨</span>
+
+  <div style="font-size:4rem;margin-bottom:.5rem;">🌙✨</div>
+  <h1>¡Aprende a Programar con Selene!</h1>
+  <p style="max-width:500px;margin:.75rem auto 2rem;color:var(--text-muted);">
+    🎉 No necesitas saber inglés. <br>
+    🧠 La computadora obedece tus órdenes en español. <br>
+    🎨 ¡Dibujas, creas y juegas programando!
+  </p>
+  <a href="#primer-programa" class="btn btn-success btn-lg" style="font-size:1.2rem;">🚀 ¡Empezar ahora!</a>
+</header>
+
+<!-- ¿Qué es programar? -->
+<section class="section section-alt">
+  <div class="container-narrow" style="text-align:center;">
+    <h2 class="section-title">🤔 ¿Qué es Programar?</h2>
+    <p style="font-size:1.1rem;max-width:600px;margin:0 auto 2rem;">
+      Imagina que tienes un robot súper obediente. 🤖<br>
+      Le das instrucciones y él las sigue al pie de la letra.<br>
+      ¡Con Selene, las instrucciones son en <strong>español</strong>!
+    </p>
+    <div class="grid-3">
+      <div class="card" style="text-align:center;border-top:4px solid #F87171;">
+        <span class="card-icon">🗣️</span>
+        <h3>Tú hablas</h3>
+        <p>Escribes lo que quieres que haga la computadora</p>
+      </div>
+      <div class="card" style="text-align:center;border-top:4px solid #FBBF24;">
+        <span class="card-icon">💻</span>
+        <h3>La computadora escucha</h3>
+        <p>¡Y lo hace! Exactamente como le pediste</p>
+      </div>
+      <div class="card" style="text-align:center;border-top:4px solid #34D399;">
+        <span class="card-icon">🎉</span>
+        <h3>¡Ves el resultado!</h3>
+        <p>Tu programa cobra vida en la pantalla</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mi Primer Programa -->
+<section id="primer-programa" class="section">
+  <div class="container-narrow">
+    <h2 class="section-title">👩‍💻 Mi Primer Programa — Paso a Paso</h2>
+    <p style="color:var(--text-muted);margin-bottom:2rem;">¡Sigue estos pasos y harás tu primer programa en menos de 5 minutos!</p>
+
+    <div class="kids-step step-box">
+      <div class="kids-step-num">1</div>
+      <div>
+        <span class="step-emoji">🙋</span>
+        <h3 style="margin-bottom:.5rem;">Dile "Hola" a la computadora</h3>
+        <p>Escribe esto exactamente:</p>
+        <pre class="code-block" style="font-size:1.1rem;"><span class="fn">muestra</span> <span class="str">"¡Hola, Mundo!"</span></pre>
+        <p>La palabra <strong>muestra</strong> le dice a la computadora que muestre texto en la pantalla. ¡Así de fácil!</p>
+      </div>
+    </div>
+
+    <div class="kids-step step-box">
+      <div class="kids-step-num">2</div>
+      <div>
+        <span class="step-emoji">📦</span>
+        <h3 style="margin-bottom:.5rem;">Guarda información en una "cajita"</h3>
+        <p>Las variables son como cajitas donde guardas cosas:</p>
+        <pre class="code-block" style="font-size:1.1rem;"><span class="kw">toma</span> miNombre = <span class="str">"Luna"</span>
+<span class="fn">muestra</span> <span class="str">"Hola,"</span>, miNombre</pre>
+        <p>Cambia <strong>"Luna"</strong> por tu nombre. ¡El programa te saludará!</p>
+      </div>
+    </div>
+
+    <div class="kids-step step-box">
+      <div class="kids-step-num">3</div>
+      <div>
+        <span class="step-emoji">🎨</span>
+        <h3 style="margin-bottom:.5rem;">¡Dibuja con Magia!</h3>
+        <p>Selene tiene un modo especial para dibujar:</p>
+        <pre class="code-block" style="font-size:1.1rem;"><span class="kw">usa</span> magia
+<span class="fn">dibuja</span> un circulo rojo dimension <span class="num">50</span>
+<span class="fn">avanza</span> <span class="num">100</span>
+<span class="fn">dibuja</span> un circulo azul dimension <span class="num">30</span></pre>
+        <p>¡El modo <strong>magia</strong> te permite dibujar figuras con palabras en español! 🌈</p>
+      </div>
+    </div>
+
+    <div class="kids-step step-box">
+      <div class="kids-step-num">4</div>
+      <div>
+        <span class="step-emoji">🤔</span>
+        <h3 style="margin-bottom:.5rem;">Toma decisiones</h3>
+        <pre class="code-block" style="font-size:1.1rem;"><span class="kw">toma</span> edad = <span class="num">10</span>
+<span class="kw">si</span> edad >= <span class="num">10</span>:
+    <span class="fn">muestra</span> <span class="str">"¡Ya puedes usar Selene avanzado!"</span>
+<span class="kw">sino</span>:
+    <span class="fn">muestra</span> <span class="str">"¡Sigue aprendiendo, lo estás haciendo genial!"</span></pre>
+      </div>
+    </div>
+
+    <div class="prize-strip">🏆 ¡Felicidades! Ya sabes los 4 conceptos básicos de programación.</div>
+  </div>
+</section>
+
+<!-- Sandbox para niños -->
+<section class="section section-alt try-sandbox">
+  <div class="container-narrow">
+    <h2 class="section-title" style="text-align:center;">⚡ ¡Pruébalo Tú Mismo!</h2>
+    <p style="text-align:center;color:var(--text-muted);margin-bottom:1.5rem;">Escribe código aquí y presiona el botón verde ▶</p>
+
+    <div id="sandbox-kids" class="sandbox-wrapper">
+      <div class="sandbox-header">
+        <div class="sandbox-dots"><span></span><span></span><span></span></div>
+        <span>mi_programa.se — ¡Escribe aquí! 🚀</span>
+      </div>
+      <textarea class="code-editor" rows="10" style="font-size:1.05rem;">muestra "¡Hola! Soy mi primer programa"
+toma nombre = "Escribe tu nombre aqui"
+muestra "Me llamo:", nombre
+muestra "¡La programación es divertida! 🎉"</textarea>
+      <div class="sandbox-toolbar">
+        <button class="run-btn btn btn-success" style="font-size:1rem;">▶ ¡Ejecutar!</button>
+        <button class="clear-btn btn btn-outline" style="font-size:1rem;">🗑 Borrar</button>
+      </div>
+      <div class="console-output" style="font-size:1rem;"><span style="color:#888;">// Aquí verás lo que hace tu programa...</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Retos gamificados -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center;">🎮 ¡Retos Selene!</h2>
+    <p class="section-subtitle" style="text-align:center;">Completa los retos y conviértete en un maestro programador. ¿Puedes con todos?</p>
+
+    <div class="challenge-grid">
+      <div class="kids-challenge ch-1">
+        <div style="font-size:2.5rem;margin-bottom:.5rem;">⭐</div>
+        <h3 style="color:#EF4444;">Reto Fácil</h3>
+        <p style="color:var(--text-muted);margin:.5rem 0;">Haz que la computadora diga tu nombre 3 veces</p>
+        <code style="display:block;background:#FEE2E2;padding:.5rem;border-radius:8px;font-size:.9rem;margin-top:1rem;">muestra "???"</code>
+        <span class="badge badge-available" style="margin-top:1rem;">¡A intentarlo!</span>
+      </div>
+
+      <div class="kids-challenge ch-2">
+        <div style="font-size:2.5rem;margin-bottom:.5rem;">🌟</div>
+        <h3 style="color:#D97706;">Reto Medio</h3>
+        <p style="color:var(--text-muted);margin:.5rem 0;">Calcula cuántos años tendrás en el 2030</p>
+        <code style="display:block;background:#FEF3C7;padding:.5rem;border-radius:8px;font-size:.9rem;margin-top:1rem;">toma años = 2030 - ???</code>
+        <span class="badge badge-available" style="margin-top:1rem;">¡A intentarlo!</span>
+      </div>
+
+      <div class="kids-challenge ch-3">
+        <div style="font-size:2.5rem;margin-bottom:.5rem;">🏆</div>
+        <h3 style="color:#059669;">Reto Difícil</h3>
+        <p style="color:var(--text-muted);margin:.5rem 0;">Dibuja un cuadrado con 4 líneas usando Magia</p>
+        <code style="display:block;background:#D1FAE5;padding:.5rem;border-radius:8px;font-size:.9rem;margin-top:1rem;">usa magia<br>avanza ???<br>gira derecha ???</code>
+        <span class="badge badge-available" style="margin-top:1rem;">¡A intentarlo!</span>
+      </div>
+
+      <div class="kids-challenge ch-4">
+        <div style="font-size:2.5rem;margin-bottom:.5rem;">🚀</div>
+        <h3 style="color:#2563EB;">Reto Maestro</h3>
+        <p style="color:var(--text-muted);margin:.5rem 0;">Crea una lista de tus 3 juegos favoritos y muéstralos uno por uno</p>
+        <code style="display:block;background:#DBEAFE;padding:.5rem;border-radius:8px;font-size:.9rem;margin-top:1rem;">lista juegos = "???", "???", "???"</code>
+        <span class="badge badge-soon" style="margin-top:1rem;">¡Próximamente en el curso!</span>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:2.5rem;">
+      <p style="color:var(--text-muted);font-size:1rem;margin-bottom:1rem;">¿Quieres más retos y un certificado?</p>
+      <a href="curso.html" class="btn btn-success btn-lg">📚 ¡Ir al Curso Completo!</a>
+    </div>
+  </div>
+</section>
+
+<!-- Magia visual -->
+<section class="section section-alt">
+  <div class="container-narrow" style="text-align:center;">
+    <h2 class="section-title">🎨 Dibuja con Palabras</h2>
+    <p style="font-size:1.1rem;color:var(--text-muted);max-width:500px;margin:0 auto 2rem;">El modo Magia de Selene es como tener un lápiz mágico que entiende español. ¡Dile qué dibujar y lo hace!</p>
+    <pre class="code-block" style="text-align:left;max-width:480px;margin:0 auto;font-size:1.05rem;"><span class="kw">usa</span> magia
+
+<span class="cmt"># ¡Dibuja un arcoíris!</span>
+<span class="fn">color</span> <span class="str">"rojo"</span>
+<span class="fn">dibuja</span> un circulo rojo dimension <span class="num">80</span>
+<span class="fn">color</span> <span class="str">"naranja"</span>
+<span class="fn">dibuja</span> un circulo naranja dimension <span class="num">65</span>
+<span class="fn">color</span> <span class="str">"amarillo"</span>
+<span class="fn">dibuja</span> un circulo amarillo dimension <span class="num">50</span>
+<span class="fn">escribe</span> <span class="str">"🌈 ¡Mi arcoíris!"</span></pre>
+    <div style="margin-top:1.5rem;background:linear-gradient(135deg,#FFF9C4,#E8F5E9,#E3F2FD);padding:2rem;border-radius:var(--radius-xl);font-size:3rem;">🔴🟠🟡🟢🔵🟣</div>
+    <p style="margin-top:1rem;color:var(--text-muted);">¡Esto se vería en la pantalla del IDE Luna Wizard! 🌙</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand"><div class="logo">🌙 Selene</div><p>¡Programar en español es divertido!</p></div>
+    <div class="footer-col"><h4>¿Qué sigue?</h4><ul><li><a href="curso.html">Curso Interactivo</a></li><li><a href="educadores.html">Para mi Profe</a></li><li><a href="descargas.html">Descargar Selene</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Selene 🌙 — ¡Hecho con mucho amor para niños y jóvenes!</p></div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/curso.js"></script>
+</body>
+</html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Curso interactivo de Selene — Aprende a programar en español con 3 módulos, sandbox en vivo y certificado.">
+  <title>Curso Interactivo — Selene</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+  <style>
+    /* Estilos adicionales del curso */
+    .module-tabs  { display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:2rem; }
+    .module-tab   { padding:.6rem 1.4rem; border:2px solid var(--border); border-radius:50px; cursor:pointer; font-weight:600; background:#fff; color:var(--text-muted); transition:all var(--transition); }
+    .module-tab.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .module-panel { display:none; }
+    .module-panel.active { display:block; }
+
+    .lesson-nav { display:flex; flex-direction:column; gap:.4rem; }
+    .lesson-btn { text-align:left; padding:.55rem .9rem; border:1px solid var(--border); border-radius:var(--radius-md); background:#fff; cursor:pointer; font-size:.88rem; transition:all var(--transition); color:var(--text); }
+    .lesson-btn:hover, .lesson-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .lesson-btn.done::after { content:' ✓'; opacity:.7; }
+
+    .exam-overlay-inner { max-width:860px; width:100%; background:#fff; border-radius:var(--radius-xl); overflow:hidden; max-height:90vh; display:flex; flex-direction:column; }
+    .exam-header { background:var(--primary); color:#fff; padding:1.25rem 1.5rem; display:flex; justify-content:space-between; align-items:center; }
+    .exam-body   { padding:1.5rem; overflow-y:auto; flex:1; }
+
+    .score-card  { background:var(--primary); color:#fff; border-radius:var(--radius-xl); padding:1.5rem 2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:2rem; }
+    .score-item  { text-align:center; }
+    .score-item .num { font-size:1.8rem; font-weight:800; }
+    .score-item .lbl { font-size:.75rem; opacity:.7; text-transform:uppercase; }
+
+    .cert-form   { padding:2rem; }
+    .cert-form label { font-weight:600; display:block; margin-bottom:.5rem; }
+    .cert-form input { width:100%; padding:.65rem 1rem; border:2px solid var(--border); border-radius:var(--radius-md); font-size:1rem; outline:none; transition:border-color var(--transition); }
+    .cert-form input:focus { border-color:var(--accent); }
+
+    @media print {
+      nav, footer, .btn, .module-tabs, .lesson-nav, .score-card, .sandbox-wrapper { display:none !important; }
+      .certificate { border:4px double #1E2A3A; padding:3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navegación -->
+<nav class="navbar">
+  <a class="nav-brand" href="index.html">
+    <img class="luna-icon" src="2.png" alt="Logo Luna">
+    <span class="nav-logo-text">S<span>ELENE</span></span>
+  </a>
+  <button class="nav-toggle" aria-label="Menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="curso.html" class="active">Curso</a></li>
+    <li><a href="documentacion.html">Documentación</a></li>
+    <li><a href="educadores.html">Educadores</a></li>
+    <li><a href="ninios.html">Niños</a></li>
+    <li><a href="ayuda.html">Ayuda</a></li>
+    <li><a href="descargas.html" class="nav-cta">⬇ Descargar</a></li>
+  </ul>
+</nav>
+
+<!-- Héroe del curso -->
+<header style="background:linear-gradient(135deg,#1E2A3A 0%,#344B60 100%);color:#fff;padding:3rem 1.5rem;text-align:center;">
+  <h1 style="font-size:clamp(1.8rem,5vw,3rem);font-weight:800;margin-bottom:.5rem;">📚 Curso Interactivo de Selene</h1>
+  <p style="opacity:.8;max-width:560px;margin:0 auto 1.5rem;">Aprende a programar en español con 3 módulos progresivos, sandbox en vivo y certificado al completar.</p>
+
+  <!-- Puntuación global -->
+  <div class="score-card" style="max-width:700px;margin:0 auto;">
+    <div class="score-item"><div class="num" id="score-m1">—</div><div class="lbl">Módulo 1</div></div>
+    <div class="score-item"><div class="num" id="score-m2">—</div><div class="lbl">Módulo 2</div></div>
+    <div class="score-item"><div class="num" id="score-m3">—</div><div class="lbl">Módulo 3</div></div>
+    <div class="score-item" style="border-left:2px solid rgba(255,255,255,.2);padding-left:1.25rem;">
+      <div class="num" id="score-total">0/300</div>
+      <div class="lbl">Total</div>
+    </div>
+    <button id="view-existing-cert" class="btn btn-success btn-sm" style="display:none;">🏆 Ver Certificado</button>
+  </div>
+</header>
+
+<!-- Tabs de módulos -->
+<div style="background:var(--surface);border-bottom:1px solid var(--border);padding:1rem 1.5rem;position:sticky;top:64px;z-index:100;">
+  <div class="module-tabs container" role="tablist">
+    <button class="module-tab active" data-target="modulo1" role="tab" aria-selected="true">📗 Módulo 1: Lógica</button>
+    <button class="module-tab" data-target="modulo2" role="tab" aria-selected="false">📘 Módulo 2: Sintaxis</button>
+    <button class="module-tab" data-target="modulo3" role="tab" aria-selected="false">📙 Módulo 3: Proyectos</button>
+  </div>
+</div>
+
+<!-- Contenido principal -->
+<main class="section">
+  <div class="container">
+
+    <!-- ══════════ MÓDULO 1 ══════════ -->
+    <div id="modulo1" class="module-panel active">
+      <div class="module-header" data-num="01">
+        <h2>📗 Módulo 1: Lógica y Funcionamiento</h2>
+        <p>Entiende cómo piensa el computador y los fundamentos de Selene.</p>
+      </div>
+
+      <div class="lesson-layout">
+        <!-- Teoría -->
+        <div class="lesson-theory">
+          <!-- Lección 1.1 -->
+          <section id="l1_1">
+            <h3>1.1 — ¿Qué es un lenguaje de programación?</h3>
+            <div class="video-placeholder"><span class="play-icon">▶</span>Video: Introducción a la programación</div>
+            <p>Un lenguaje de programación es un conjunto de instrucciones que le damos a la computadora para que realice tareas. Selene lo hace en <strong>español</strong>.</p>
+            <div class="info-box note"><span class="info-box-icon">💡</span><div class="info-box-body"><p>Imagina que la computadora es un robot que sólo obedece órdenes precisas. ¡Tú das las órdenes con Selene!</p></div></div>
+
+            <h3 style="margin-top:2rem;">1.2 — Tu primer programa</h3>
+            <div class="video-placeholder"><span class="play-icon">▶</span>Video: Hola Mundo en Selene</div>
+            <p>El programa más famoso en programación muestra "Hola, Mundo". En Selene así se ve:</p>
+            <pre class="code-block"><span class="fn">muestra</span> <span class="str">"¡Hola, Mundo!"</span></pre>
+            <p>El comando <code>muestra</code> (o <code>di</code>) imprime texto en la pantalla. Así de simple.</p>
+
+            <h3 style="margin-top:2rem;">1.3 — Variables y Datos</h3>
+            <p>Las variables son "cajitas" donde guardamos información:</p>
+            <pre class="code-block"><span class="cmt"># Guardar un número</span>
+<span class="kw">toma</span> edad = <span class="num">10</span>
+<span class="fn">muestra</span> edad
+
+<span class="cmt"># Guardar texto</span>
+<span class="kw">toma</span> nombre = <span class="str">"Luna"</span>
+<span class="fn">muestra</span> nombre
+
+<span class="cmt"># Operación matemática</span>
+<span class="kw">toma</span> suma = <span class="num">5</span> + <span class="num">3</span>
+<span class="fn">muestra</span> suma</pre>
+
+            <h3 style="margin-top:2rem;">1.4 — Decisiones con SI</h3>
+            <pre class="code-block"><span class="kw">toma</span> numero = <span class="num">7</span>
+<span class="kw">si</span> numero > <span class="num">5</span>:
+    <span class="fn">muestra</span> <span class="str">"Es mayor que 5"</span>
+<span class="kw">sino</span>:
+    <span class="fn">muestra</span> <span class="str">"Es 5 o menos"</span></pre>
+
+            <h3 style="margin-top:2rem;">1.5 — Modos de Selene</h3>
+            <p>Selene tiene 3 modos principales:</p>
+            <ul style="margin:.75rem 0 .75rem 1.5rem;display:flex;flex-direction:column;gap:.4rem;">
+              <li><strong>SysBásico</strong>: perfecta para principiantes, usa <code>di</code>, <code>pregunta</code></li>
+              <li><strong>Normal</strong>: modo estándar, usa <code>muestra</code>, <code>toma</code></li>
+              <li><strong>Avanzado</strong>: clases, herencia, manejo completo de errores</li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- Sandbox Módulo 1 -->
+        <div class="lesson-practice">
+          <h3 style="margin-bottom:1rem;">🧪 Sandbox de Práctica</h3>
+          <div id="sandbox-1" class="sandbox-wrapper">
+            <div class="sandbox-header">
+              <div class="sandbox-dots"><span></span><span></span><span></span></div>
+              <span>practica.se</span>
+            </div>
+            <textarea class="code-editor" rows="12" placeholder="Escribe tu código Selene aquí y presiona Ejecutar...">muestra "¡Hola, Selene!"
+toma edad = 10
+muestra edad
+toma nombre = "Luna"
+muestra nombre</textarea>
+            <div class="sandbox-toolbar">
+              <button class="btn btn-success btn-sm run-btn">▶ Ejecutar</button>
+              <button class="btn btn-outline btn-sm clear-btn">🗑 Limpiar</button>
+              <span style="font-size:.8rem;color:var(--text-muted);">No hace falta internet — todo corre en tu navegador</span>
+            </div>
+            <div class="console-output"><span style="color:#888;">// La consola aparecerá aquí...</span></div>
+          </div>
+
+          <div style="margin-top:1.5rem;text-align:center;">
+            <button class="btn btn-primary" data-start-exam="1">📝 Examen del Módulo 1</button>
+          </div>
+        </div>
+      </div>
+    </div><!-- /modulo1 -->
+
+    <!-- ══════════ MÓDULO 2 ══════════ -->
+    <div id="modulo2" class="module-panel">
+      <div class="module-header" data-num="02">
+        <h2>📘 Módulo 2: Sintaxis y Código</h2>
+        <p>Aprende la sintaxis completa de Selene: listas, mapas, bucles y funciones.</p>
+      </div>
+
+      <div class="lesson-layout">
+        <div class="lesson-theory">
+          <section id="l2_1">
+            <h3>2.1 — Listas (Arreglos)</h3>
+            <pre class="code-block"><span class="kw">lista</span> frutas = <span class="str">"manzana"</span>, <span class="str">"pera"</span>, <span class="str">"naranja"</span>
+<span class="fn">muestra</span> frutas
+
+<span class="cmt"># Acceder por índice</span>
+<span class="fn">muestra</span> frutas[<span class="num">0</span>]  <span class="cmt"># manzana</span></pre>
+
+            <h3 style="margin-top:2rem;">2.2 — Mapas (Diccionarios)</h3>
+            <pre class="code-block"><span class="kw">mapa</span> persona = <span class="str">"nombre"</span>: <span class="str">"Ana"</span>, <span class="str">"edad"</span>: <span class="num">25</span>
+
+<span class="cmt"># Acceder por clave</span>
+<span class="fn">muestra</span> persona[<span class="str">"nombre"</span>]
+<span class="fn">muestra</span> persona.edad
+
+<span class="cmt"># Métodos</span>
+<span class="fn">muestra</span> persona.claves()
+<span class="fn">muestra</span> persona.valores()</pre>
+
+            <h3 style="margin-top:2rem;">2.3 — Bucles</h3>
+            <pre class="code-block"><span class="cmt"># Mientras</span>
+<span class="kw">toma</span> contador = <span class="num">0</span>
+<span class="kw">mientras</span> contador < <span class="num">3</span>:
+    <span class="fn">muestra</span> contador
+    <span class="kw">aumenta</span> contador <span class="kw">en</span> <span class="num">1</span>
+
+<span class="cmt"># Para en rango</span>
+<span class="kw">para</span> i <span class="kw">en</span> rango(<span class="num">1</span>, <span class="num">6</span>):
+    <span class="fn">muestra</span> i</pre>
+
+            <h3 style="margin-top:2rem;">2.4 — Funciones</h3>
+            <pre class="code-block"><span class="kw">define</span> <span class="fn">saludar</span>(nombre):
+    <span class="fn">muestra</span> <span class="str">"¡Hola,"</span>, nombre
+
+saludar(<span class="str">"Mundo"</span>)
+saludar(<span class="str">"Selene"</span>)</pre>
+
+            <h3 style="margin-top:2rem;">2.5 — Manejo de Errores</h3>
+            <pre class="code-block"><span class="kw">intenta</span>:
+    <span class="kw">toma</span> result = <span class="num">10</span> / <span class="num">0</span>
+<span class="kw">excepto</span>:
+    <span class="fn">muestra</span> <span class="str">"¡Error! División por cero"</span>
+<span class="kw">finalmente</span>:
+    <span class="fn">muestra</span> <span class="str">"Proceso terminado"</span></pre>
+          </section>
+        </div>
+
+        <div class="lesson-practice">
+          <h3 style="margin-bottom:1rem;">🧪 Sandbox de Práctica</h3>
+          <div id="sandbox-2" class="sandbox-wrapper">
+            <div class="sandbox-header">
+              <div class="sandbox-dots"><span></span><span></span><span></span></div>
+              <span>sintaxis.se</span>
+            </div>
+            <textarea class="code-editor" rows="12" placeholder="Practica listas, mapas y funciones...">lista colores = "rojo", "verde", "azul"
+muestra colores
+
+mapa persona = "nombre": "Luna", "edad": 10
+muestra persona</textarea>
+            <div class="sandbox-toolbar">
+              <button class="btn btn-success btn-sm run-btn">▶ Ejecutar</button>
+              <button class="btn btn-outline btn-sm clear-btn">🗑 Limpiar</button>
+            </div>
+            <div class="console-output"><span style="color:#888;">// La consola aparecerá aquí...</span></div>
+          </div>
+
+          <div style="margin-top:1.5rem;text-align:center;">
+            <button class="btn btn-primary" data-start-exam="2">📝 Examen del Módulo 2</button>
+          </div>
+        </div>
+      </div>
+    </div><!-- /modulo2 -->
+
+    <!-- ══════════ MÓDULO 3 ══════════ -->
+    <div id="modulo3" class="module-panel">
+      <div class="module-header" data-num="03">
+        <h2>📙 Módulo 3: Interacciones y Proyectos</h2>
+        <p>Clases, herencia, gráficos con Magia y tus primeros proyectos reales.</p>
+      </div>
+
+      <div class="lesson-layout">
+        <div class="lesson-theory">
+          <section id="l3_1">
+            <h3>3.1 — Clases y Objetos</h3>
+            <pre class="code-block"><span class="kw">clase</span> Animal:
+    <span class="kw">define</span> <span class="fn">hablar</span>():
+        <span class="fn">muestra</span> <span class="str">"..."</span>
+
+<span class="kw">clase</span> Perro <span class="kw">hereda</span> Animal:
+    <span class="kw">define</span> <span class="fn">hablar</span>():
+        <span class="fn">muestra</span> <span class="str">"¡Guau!"</span>
+
+<span class="kw">toma</span> mi_perro = Perro()
+mi_perro.hablar()</pre>
+
+            <h3 style="margin-top:2rem;">3.2 — Gráficos con Magia 🎨</h3>
+            <div class="video-placeholder"><span class="play-icon">▶</span>Video: Intro al subsistema Magia</div>
+            <pre class="code-block"><span class="kw">usa</span> magia
+
+<span class="cmt"># Dibujar un círculo</span>
+<span class="fn">dibuja</span> un circulo rojo dimension <span class="num">50</span>
+
+<span class="cmt"># Movimiento de la tortuga</span>
+<span class="fn">avanza</span> <span class="num">100</span>
+<span class="fn">gira derecha</span> <span class="num">90</span>
+<span class="fn">avanza</span> <span class="num">100</span>
+
+<span class="cmt"># Texto</span>
+<span class="fn">escribe</span> <span class="str">"¡Hola desde Magia!"</span></pre>
+
+            <h3 style="margin-top:2rem;">3.3 — Archivos</h3>
+            <pre class="code-block"><span class="cmt"># Escribir un archivo</span>
+<span class="kw">escribe</span> <span class="str">"datos.txt"</span> = <span class="str">"Hola, archivo"</span>
+
+<span class="cmt"># Leer un archivo</span>
+<span class="kw">lee</span> <span class="str">"datos.txt"</span> <span class="kw">en</span> contenido
+<span class="fn">muestra</span> contenido
+
+<span class="cmt"># Agregar contenido (append)</span>
+<span class="kw">registro</span> archivo.txt = <span class="str">"nueva línea"</span></pre>
+
+            <h3 style="margin-top:2rem;">3.4 — Importaciones</h3>
+            <pre class="code-block"><span class="cmt"># Módulo de Selene</span>
+<span class="kw">de</span> módulos <span class="kw">importa</span> math
+
+<span class="cmt"># Con alias</span>
+<span class="kw">de</span> math <span class="kw">importa</span> sqrt <span class="kw">como</span> raiz
+<span class="fn">muestra</span> raiz(<span class="num">16</span>)  <span class="cmt"># 4.0</span>
+
+<span class="cmt"># Módulo propio</span>
+<span class="kw">importa</span> <span class="str">"mimodulo"</span></pre>
+          </section>
+        </div>
+
+        <div class="lesson-practice">
+          <h3 style="margin-bottom:1rem;">🧪 Sandbox de Práctica</h3>
+          <div id="sandbox-3" class="sandbox-wrapper">
+            <div class="sandbox-header">
+              <div class="sandbox-dots"><span></span><span></span><span></span></div>
+              <span>proyectos.se</span>
+            </div>
+            <textarea class="code-editor" rows="12" placeholder="Crea tu proyecto con clases y Magia...">usa magia
+
+dibuja un circulo azul dimension 50
+avanza 100
+gira derecha 90
+dibuja un circulo rojo dimension 30</textarea>
+            <div class="sandbox-toolbar">
+              <button class="btn btn-success btn-sm run-btn">▶ Ejecutar</button>
+              <button class="btn btn-outline btn-sm clear-btn">🗑 Limpiar</button>
+            </div>
+            <div class="console-output"><span style="color:#888;">// La consola aparecerá aquí...</span></div>
+          </div>
+
+          <div style="margin-top:1.5rem;text-align:center;">
+            <button class="btn btn-primary" data-start-exam="3">📝 Examen del Módulo 3</button>
+          </div>
+        </div>
+      </div>
+    </div><!-- /modulo3 -->
+
+    <!-- ══════════ EDUCACIÓN CONTINUA ══════════ -->
+    <div style="margin-top:4rem;padding-top:3rem;border-top:1px solid var(--border);">
+      <h2 class="section-title">🚀 ¿Qué Sigue? Educación Continua</h2>
+      <p class="section-subtitle">Después de completar el curso básico, explora temas avanzados.</p>
+      <div class="grid-3">
+        <div class="card"><span class="card-icon">🔌</span><h3>Interacción con Hardware</h3><p>Controla sensores y pines GPIO usando Selene.</p><span class="badge badge-soon" style="margin-top:.75rem;">Próximamente</span></div>
+        <div class="card"><span class="card-icon">🎮</span><h3>Crea tu Primer Juego</h3><p>Desarrolla un juego básico con el subsistema Magia.</p><span class="badge badge-available" style="margin-top:.75rem;">Disponible</span></div>
+        <div class="card"><span class="card-icon">🐍</span><h3>Módulos Python</h3><p>Importa y usa librerías de Python en tus proyectos Selene.</p><span class="badge badge-available" style="margin-top:.75rem;">Disponible</span></div>
+        <div class="card"><span class="card-icon">🎨</span><h3>Gráficos Avanzados con Magia</h3><p>Animaciones, colores dinámicos y escenas complejas.</p><span class="badge badge-soon" style="margin-top:.75rem;">Próximamente</span></div>
+      </div>
+    </div>
+
+  </div><!-- /container -->
+</main>
+
+<!-- ══════════ MODAL: EXAMEN ══════════ -->
+<div id="exam-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Examen del módulo">
+  <div class="exam-overlay-inner">
+    <div class="exam-header">
+      <span id="exam-counter" style="font-weight:700;">Pregunta 1 / 5</span>
+      <span style="opacity:.7;font-size:.85rem;">Escribe código que resuelva el problema</span>
+    </div>
+    <div class="exam-body">
+      <p id="exam-question-text" style="font-size:1.1rem;font-weight:600;margin-bottom:1rem;"></p>
+      <div id="exam-sandbox" class="sandbox-wrapper">
+        <div class="sandbox-header">
+          <div class="sandbox-dots"><span></span><span></span><span></span></div>
+          <span>examen.se</span>
+        </div>
+        <textarea id="exam-editor" class="code-editor" rows="9" placeholder="Escribe tu respuesta aquí..."></textarea>
+        <div class="sandbox-toolbar">
+          <button class="btn btn-success btn-sm run-btn" onclick="runExamCode()">▶ Probar</button>
+        </div>
+        <div id="exam-console" class="console-output"><span style="color:#888;">// Prueba tu código aquí</span></div>
+      </div>
+      <div class="info-box tip" style="margin-top:1rem;">
+        <span class="info-box-icon">💡</span>
+        <div class="info-box-body"><p><strong>Pista:</strong> <span id="exam-hint"></span></p></div>
+      </div>
+    </div>
+    <div style="padding:1rem 1.5rem;border-top:1px solid var(--border);display:flex;gap:.75rem;justify-content:flex-end;background:#fff;">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('exam-overlay')">✕ Cancelar</button>
+      <button id="exam-next-btn" class="btn btn-accent btn-sm">Siguiente →</button>
+      <button id="exam-finish-btn" class="btn btn-success btn-sm" style="display:none;">✅ Finalizar Examen</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MODAL: RESULTADO DEL EXAMEN ══════════ -->
+<div id="result-overlay" class="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal-box" style="max-width:420px;padding:2.5rem;text-align:center;">
+    <div style="font-size:3rem;margin-bottom:.75rem;">🎯</div>
+    <h2 style="font-size:1.5rem;margin-bottom:.25rem;">Resultado — <span class="result-module">Módulo 1</span></h2>
+    <div class="result-score" style="font-size:3rem;font-weight:800;color:var(--accent);margin:1rem 0;"></div>
+    <p class="result-msg" style="color:var(--text-muted);margin-bottom:1.5rem;"></p>
+    <div style="display:flex;gap:.75rem;justify-content:center;">
+      <button id="retry-exam-btn" class="btn btn-outline btn-sm">🔄 Reintentar</button>
+      <button class="btn btn-primary btn-sm" data-close-result>Continuar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MODAL: FORMULARIO CERTIFICADO ══════════ -->
+<div id="cert-form-overlay" class="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal-box" style="max-width:460px;">
+    <div style="background:var(--primary);color:#fff;padding:1.25rem 1.5rem;"><h3>🏆 ¡Completaste el Curso!</h3></div>
+    <div class="cert-form">
+      <p style="color:var(--text-muted);margin-bottom:1.5rem;">Ingresa tu nombre para generar tu certificado personalizado.</p>
+      <label for="cert-name-input">Tu nombre completo</label>
+      <input id="cert-name-input" type="text" placeholder="Ej: Ana García" autocomplete="name">
+      <div style="margin-top:1.5rem;display:flex;gap:.75rem;justify-content:flex-end;">
+        <button class="btn btn-outline btn-sm" onclick="closeModal('cert-form-overlay')">Cancelar</button>
+        <button id="generate-cert-btn" class="btn btn-success">🎓 Generar Certificado</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MODAL: CERTIFICADO ══════════ -->
+<div id="cert-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Certificado de completación">
+  <div class="modal-box">
+    <div class="certificate"></div>
+    <div style="padding:1.25rem 1.5rem;display:flex;gap:.75rem;justify-content:flex-end;border-top:1px solid var(--border);">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('cert-overlay')">Cerrar</button>
+      <button class="btn btn-primary btn-sm print-cert-btn">🖨 Descargar / Imprimir</button>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="logo">🌙 Selene</div>
+      <p>Curso interactivo completamente gratuito y offline.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Recursos</h4>
+      <ul><li><a href="documentacion.html">Documentación</a></li><li><a href="ayuda.html">Ayuda</a></li><li><a href="descargas.html">Descargar Selene</a></li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Selene — SELENE: Structured Easy Language for Expressive Natural Encoding</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/curso.js"></script>
+<script>
+// Tab de módulos
+document.querySelectorAll('.module-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.getAttribute('data-target');
+    document.querySelectorAll('.module-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.module-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(target)?.classList.add('active');
+  });
+});
+
+// Ejecutar código del examen
+function runExamCode() {
+  const editor = document.getElementById('exam-editor');
+  const console_ = document.getElementById('exam-console');
+  if (!editor || !console_) return;
+  const interp = new SeleneInterpreter();
+  const out = interp.run(editor.value);
+  if (!out.length) { console_.innerHTML = '<span style="color:#888;">// Sin salida</span>'; return; }
+  console_.innerHTML = out.map(item => {
+    if (item.type === 'error') return `<span class="console-error">✗ ${item.text}</span>`;
+    if (item.type === 'info')  return `<span class="console-info">${item.text}</span>`;
+    return `<span>${item.text}</span>`;
+  }).join('\n');
+}
+</script>
+</body>
+</html>

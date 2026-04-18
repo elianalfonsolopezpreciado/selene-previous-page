@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Selene — El lenguaje de programación en español, fácil y poderoso. Aprende a programar desde los 7 años.">
+  <title>Selene — Lenguaje de Programación en Español</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <!-- Favicon emoji -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     NAVEGACIÓN
+══════════════════════════════════════════════════════════ -->
+<nav class="navbar" role="navigation" aria-label="Navegación principal">
+  <a class="nav-brand" href="index.html" aria-label="Selene inicio">
+    <img class="luna-icon" src="2.png" alt="Logo Luna Wizard" loading="lazy">
+    <span class="nav-logo-text">S<span>ELENE</span></span>
+  </a>
+
+  <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+
+  <ul class="nav-links" role="list">
+    <li><a href="index.html" class="active">Inicio</a></li>
+    <li><a href="curso.html">Curso</a></li>
+    <li><a href="documentacion.html">Documentación</a></li>
+    <li><a href="educadores.html">Educadores</a></li>
+    <li><a href="ninios.html">Niños</a></li>
+    <li><a href="ayuda.html">Ayuda</a></li>
+    <li><a href="descargas.html" class="nav-cta">⬇ Descargar</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════
+     HERO DINÁMICO
+══════════════════════════════════════════════════════════ -->
+<section id="hero-section" class="hero" aria-label="Presentación de Selene">
+  <!-- Badge rotativo -->
+  <div id="hero-badge" class="hero-badge" style="background:var(--hero-color)">
+    <span id="hero-icon">🎓</span>
+    <span class="badge-text">Diseñado para el aula</span>
+  </div>
+
+  <h1>
+    El lenguaje de programación<br>
+    <span id="hero-rotating" class="hero-rotating">Para Educadores y Estudiantes</span>
+  </h1>
+
+  <p id="hero-subtitle" class="hero-subtitle">
+    Enseña programación real sin barreras del idioma ni frustración por errores.
+  </p>
+
+  <!-- Selección de perfil -->
+  <div class="profile-buttons" role="group" aria-label="Seleccionar perfil">
+    <button class="profile-btn active" data-profile="0" aria-pressed="true">🎓 Educadores</button>
+    <button class="profile-btn" data-profile="1" aria-pressed="false">🚀 Entusiastas</button>
+    <button class="profile-btn" data-profile="2" aria-pressed="false">⚡ Profesionales</button>
+  </div>
+
+  <!-- CTAs principales -->
+  <div class="hero-actions">
+    <a href="descargas.html" class="btn btn-primary btn-lg" aria-label="Descargar Selene para Windows">
+      🪟 Descargar Ahora
+      <small style="font-size:.7em;opacity:.75;font-weight:400;display:block;line-height:1">Solo Windows</small>
+    </a>
+    <a href="curso.html" class="btn btn-success btn-lg">
+      📚 Aprende en 20 minutos o menos
+    </a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECCIÓN "ES GRATIS" + CONTADOR
+══════════════════════════════════════════════════════════ -->
+<section class="funding-section" aria-label="Financiamiento y contador">
+  <div class="container">
+    <h2>✨ Es Gratis</h2>
+    <p style="color:var(--text-muted);margin-bottom:1rem;">Para siempre — Sin suscripciones, sin cuentas, sin límites.</p>
+
+    <div class="funding-banner" role="alert">
+      ⚠️ Debido a los pocos fondos actuales, este sitio y el proyecto se mantendrán hasta:
+    </div>
+
+    <!-- Contador regresivo -->
+    <div class="countdown-container" id="countdown" aria-live="polite" aria-label="Contador de tiempo">
+      <!-- Generado dinámicamente por main.js -->
+      <div class="countdown-unit"><span class="number">365</span><span class="label">Días</span></div>
+      <div class="countdown-unit"><span class="number">00</span><span class="label">Horas</span></div>
+      <div class="countdown-unit"><span class="number">00</span><span class="label">Minutos</span></div>
+      <div class="countdown-unit"><span class="number">00</span><span class="label">Segundos</span></div>
+    </div>
+
+    <p style="color:var(--text-muted);max-width:580px;margin:1rem auto 1.5rem;">
+      Si te gusta Selene, ayúdanos con feedback en redes o con una donación para mantener los servidores activos. 💙
+    </p>
+
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="#donar" class="btn btn-accent pulse">💛 Apoya el Proyecto</a>
+      <a href="https://www.reddit.com/r/selene_lang/" target="_blank" rel="noopener" class="btn btn-outline">💬 Comparte en Reddit</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     ¿POR QUÉ SELENE?
+══════════════════════════════════════════════════════════ -->
+<section class="section" aria-label="Características de Selene">
+  <div class="container">
+    <h2 class="section-title">¿Por qué Selene?</h2>
+    <p class="section-subtitle">Un lenguaje pensado para todos, desde la educación hasta la producción.</p>
+
+    <div class="grid-3">
+      <article class="card">
+        <span class="card-icon">🇪🇸</span>
+        <h3>100% en Español</h3>
+        <p>Comandos y sintaxis en tu idioma. <code>muestra</code>, <code>toma</code>, <code>si</code> — sin traducciones mentales.</p>
+      </article>
+      <article class="card">
+        <span class="card-icon">🎓</span>
+        <h3>Para Todas las Edades</h3>
+        <p>Diseñado para funcionar desde los 7 hasta los 99+ años. Modo SysBásico para principiantes absolutos.</p>
+      </article>
+      <article class="card">
+        <span class="card-icon">🐍</span>
+        <h3>Compatible con Python</h3>
+        <p>Importa módulos de Python directamente. Transiciona fácilmente entre Selene y el ecosistema Python.</p>
+      </article>
+      <article class="card">
+        <span class="card-icon">🎨</span>
+        <h3>Modo Magia (Gráficos)</h3>
+        <p>Sistema gráfico tipo tortuga integrado. Dibuja con comandos simples: <code>dibuja un circulo rojo</code>.</p>
+      </article>
+      <article class="card">
+        <span class="card-icon">💻</span>
+        <h3>IDE Luna Wizard</h3>
+        <p>Entorno de desarrollo amigable incluido. Editor, consola y visualizador gráfico en una sola ventana.</p>
+      </article>
+      <article class="card">
+        <span class="card-icon">🔁</span>
+        <h3>REPL Interactivo</h3>
+        <p>Escribe y ve resultados al instante. Ideal para aprender experimentando línea a línea.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     MINIMUESTRA DE CÓDIGO
+══════════════════════════════════════════════════════════ -->
+<section class="section section-alt" aria-label="Ejemplo de código Selene">
+  <div class="container-narrow">
+    <h2 class="section-title" style="text-align:center;">Así se ve Selene</h2>
+    <p class="section-subtitle" style="text-align:center;">Código limpio, legible y en español.</p>
+
+    <div class="sandbox-wrapper" style="max-width:700px;margin:0 auto;">
+      <div class="sandbox-header">
+        <div class="sandbox-dots"><span></span><span></span><span></span></div>
+        <span>hola_mundo.se</span>
+        <span style="font-size:.75rem;opacity:.7;">Selene 2.0</span>
+      </div>
+      <pre class="code-block" style="margin:0;border-radius:0;"><span class="cmt"># Mi primer programa en Selene</span>
+<span class="kw">usa</span> sysbasico.
+
+<span class="fn">di</span> <span class="str">"¡Hola, mundo!"</span>
+<span class="fn">pregunta</span> <span class="str">"¿Cómo te llamas?"</span>
+<span class="kw">guarda</span> nombre <span class="kw">en</span> respuesta
+<span class="fn">di</span> <span class="str">"Encantado,"</span>, respuesta
+
+<span class="cmt"># Listas y mapas</span>
+<span class="kw">lista</span> colores = <span class="str">"rojo"</span>, <span class="str">"verde"</span>, <span class="str">"azul"</span>
+<span class="kw">mapa</span> persona = <span class="str">"nombre"</span>: <span class="str">"Luna"</span>, <span class="str">"edad"</span>: <span class="num">10</span>
+
+<span class="cmt"># Gráficos con Magia</span>
+<span class="kw">usa</span> magia
+<span class="fn">dibuja</span> un circulo rojo dimension <span class="num">50</span>
+<span class="fn">avanza</span> <span class="num">100</span>
+</pre>
+    </div>
+
+    <div style="text-align:center;margin-top:2rem;">
+      <a href="curso.html" class="btn btn-success">Pruébalo en el Curso Interactivo →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECCIONES RÁPIDAS
+══════════════════════════════════════════════════════════ -->
+<section class="section" aria-label="Secciones del sitio">
+  <div class="container">
+    <h2 class="section-title">Explora Selene</h2>
+    <p class="section-subtitle">Todo lo que necesitas, en un solo lugar.</p>
+
+    <div class="grid-2">
+      <a href="educadores.html" class="card" style="text-decoration:none;color:inherit;">
+        <span class="card-icon">👩‍🏫</span>
+        <h3>Para Educadores</h3>
+        <p>Plan de estudios de 4 semanas, recursos descargables y guía para empezar en 5 minutos.</p>
+        <span style="color:var(--accent);font-weight:600;margin-top:.75rem;display:inline-block;">Ver recursos →</span>
+      </a>
+      <a href="ninios.html" class="card" style="text-decoration:none;color:inherit;">
+        <span class="card-icon">🧒</span>
+        <h3>Para Niños</h3>
+        <p>Diseño colorido, ejemplos visuales con Magia y retos gamificados para aprender jugando.</p>
+        <span style="color:var(--accent);font-weight:600;margin-top:.75rem;display:inline-block;">¡Empezar a jugar! →</span>
+      </a>
+      <a href="documentacion.html" class="card" style="text-decoration:none;color:inherit;">
+        <span class="card-icon">📖</span>
+        <h3>Documentación Completa</h3>
+        <p>Referencia detallada de todos los comandos, modos, estructuras y módulos de Selene 2.0.</p>
+        <span style="color:var(--accent);font-weight:600;margin-top:.75rem;display:inline-block;">Leer docs →</span>
+      </a>
+      <a href="ayuda.html" class="card" style="text-decoration:none;color:inherit;">
+        <span class="card-icon">🆘</span>
+        <h3>Ayuda y Comunidad</h3>
+        <p>Videos tutoriales, preguntas frecuentes y chat de soporte para resolver cualquier duda.</p>
+        <span style="color:var(--accent);font-weight:600;margin-top:.75rem;display:inline-block;">Obtener ayuda →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     DONACIÓN (ancla #donar)
+══════════════════════════════════════════════════════════ -->
+<section id="donar" class="section section-alt" aria-label="Opciones de donación">
+  <div class="container-narrow" style="text-align:center;">
+    <h2 class="section-title">Apoya el Proyecto 💙</h2>
+    <p class="section-subtitle">Selene es un proyecto independiente desarrollado con pasión. Tu apoyo lo mantiene vivo.</p>
+
+    <div class="grid-2" style="max-width:600px;margin:0 auto 2rem;">
+      <div class="card" style="text-align:center;">
+        <span class="card-icon">💛</span>
+        <h3>PayPal</h3>
+        <p>Donación única o mensual</p>
+        <a href="#" class="btn btn-accent btn-sm" style="margin-top:1rem;">Donar via PayPal</a>
+      </div>
+      <div class="card" style="text-align:center;">
+        <span class="card-icon">🎁</span>
+        <h3>Patreon</h3>
+        <p>Sé un mecenas del proyecto</p>
+        <a href="#" class="btn btn-accent btn-sm" style="margin-top:1rem;">Apoyar en Patreon</a>
+      </div>
+    </div>
+
+    <p style="color:var(--text-muted);font-size:.9rem;">
+      También puedes ayudar compartiendo Selene en redes sociales, dejando feedback o contribuyendo a la documentación.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════════ -->
+<footer role="contentinfo">
+  <div class="footer-main">
+    <!-- Marca -->
+    <div class="footer-brand">
+      <div class="logo">🌙 Selene</div>
+      <p>Lenguaje de programación en español para todos, desde niños hasta profesionales.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn" aria-label="Reddit" title="Reddit">📱</a>
+        <a href="#" class="social-btn" aria-label="X (Twitter)" title="Twitter/X">🐦</a>
+        <a href="#" class="social-btn" aria-label="Facebook" title="Facebook">👤</a>
+        <a href="#" class="social-btn" aria-label="Discord" title="Discord">💬</a>
+      </div>
+    </div>
+
+    <!-- Navegación -->
+    <div class="footer-col">
+      <h4>Aprender</h4>
+      <ul>
+        <li><a href="curso.html">Curso Interactivo</a></li>
+        <li><a href="documentacion.html">Documentación</a></li>
+        <li><a href="ninios.html">Para Niños</a></li>
+        <li><a href="educadores.html">Para Educadores</a></li>
+      </ul>
+    </div>
+
+    <!-- Comunidad -->
+    <div class="footer-col">
+      <h4>Comunidad</h4>
+      <ul>
+        <li><a href="#">Reddit</a></li>
+        <li><a href="#">Discord (próx.)</a></li>
+        <li><a href="#">GitHub (próx.)</a></li>
+        <li><a href="#">Boletín de noticias</a></li>
+      </ul>
+    </div>
+
+    <!-- Proyecto -->
+    <div class="footer-col">
+      <h4>Proyecto</h4>
+      <ul>
+        <li><a href="descargas.html">Descargas</a></li>
+        <li><a href="ayuda.html">Ayuda y FAQs</a></li>
+        <li><a href="#donar">Donar</a></li>
+        <li><a href="#acerca">Acerca de</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div>
+      <p>© 2026 Selene. Código abierto próximamente en GitHub (v1.0 cuando el núcleo esté estabilizado).</p>
+      <p class="selene-acronym">
+        SELENE: "Structured Easy Language for Expressive Natural Encoding" /
+        "Sistema Expansible Ligero y Entendible para Narrar Expresiones"
+      </p>
+    </div>
+    <p style="opacity:.5;">Hecho con 💙 en español</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

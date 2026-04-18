@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Descarga Selene para Windows — Instalador gratuito, IDE Luna Wizard incluido.">
+  <title>Descargas — Selene</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+  <style>
+    .download-card { background:#fff; border:2px solid var(--border); border-radius:var(--radius-xl); padding:2rem; text-align:center; box-shadow:var(--shadow-lg); max-width:520px; margin:0 auto; }
+    .download-card .big-icon { font-size:4rem; margin-bottom:.75rem; }
+    .download-card h2 { font-size:1.6rem; font-weight:800; margin-bottom:.25rem; }
+    .download-card .version { font-size:.88rem; color:var(--text-muted); margin-bottom:1.5rem; }
+    .download-btn { display:flex; align-items:center; gap:.75rem; background:var(--primary); color:#fff; padding:1rem 2rem; border-radius:var(--radius-lg); text-decoration:none; font-size:1.1rem; font-weight:700; justify-content:center; transition:all var(--transition); box-shadow:var(--shadow-md); width:100%; }
+    .download-btn:hover { background:var(--secondary); transform:translateY(-2px); box-shadow:var(--shadow-lg); color:#fff; }
+    .file-info { background:var(--bg); border-radius:var(--radius-md); padding:.75rem 1rem; margin-top:1rem; font-size:.85rem; color:var(--text-muted); display:flex; justify-content:space-between; }
+    .step-install { background:var(--surface); border-radius:var(--radius-lg); padding:1.25rem 1.5rem; border:1px solid var(--border); display:flex; gap:1.25rem; align-items:flex-start; margin-bottom:1rem; box-shadow:var(--shadow-sm); }
+    .step-num { background:var(--accent); color:#fff; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; flex-shrink:0; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="nav-brand" href="index.html"><img class="luna-icon" src="2.png" alt="Logo Luna"><span class="nav-logo-text">S<span>ELENE</span></span></a>
+  <button class="nav-toggle" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li><li><a href="curso.html">Curso</a></li><li><a href="documentacion.html">Documentación</a></li><li><a href="educadores.html">Educadores</a></li><li><a href="ninios.html">Niños</a></li><li><a href="ayuda.html">Ayuda</a></li><li><a href="descargas.html" class="active nav-cta">⬇ Descargar</a></li>
+  </ul>
+</nav>
+
+<!-- Hero downloads -->
+<header class="download-hero">
+  <div style="font-size:3.5rem;margin-bottom:.75rem;">🪟</div>
+  <h1>Descarga Selene Gratis</h1>
+  <p>Instala el lenguaje de programación en español más amigable del mercado. Incluye el IDE Luna Wizard.</p>
+  <div style="display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:50px;padding:.4rem 1rem;font-size:.85rem;">
+    ⚠️ Disponible solo para Windows — macOS y Linux próximamente
+  </div>
+</header>
+
+<!-- Descarga principal -->
+<section class="section">
+  <div class="container" style="max-width:800px;">
+
+    <!-- Tarjeta de descarga -->
+    <div class="download-card" style="margin-bottom:3rem;">
+      <div class="big-icon">🌙</div>
+      <h2>Selene 2.0</h2>
+      <div class="version">Última versión estable · Lanzamiento Alpha · 2026</div>
+
+      <a href="#" class="download-btn" onclick="simulateDownload(event)">
+        <span style="font-size:1.5rem;">⬇</span>
+        <span>Descargar Selene-Setup.exe</span>
+      </a>
+
+      <div class="file-info">
+        <span>📁 Selene-Setup.exe</span>
+        <span>~45 MB · Windows 10/11</span>
+      </div>
+
+      <div id="download-progress" style="display:none;margin-top:1rem;">
+        <div style="font-weight:600;margin-bottom:.5rem;">Preparando descarga...</div>
+        <div class="progress-bar" style="height:10px;">
+          <div class="progress-fill" id="dl-bar" style="width:0%;"></div>
+        </div>
+        <p style="font-size:.82rem;color:var(--text-muted);margin-top:.4rem;">Si la descarga no comienza, verifica que el servidor esté activo.</p>
+      </div>
+
+      <p style="margin-top:1.5rem;font-size:.85rem;color:var(--text-muted);">✅ Completamente gratis · ✅ Sin registro · ✅ Sin publicidad</p>
+    </div>
+
+    <!-- Qué incluye -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-bottom:3rem;">
+      <div class="card" style="text-align:center;">
+        <span class="card-icon">💻</span>
+        <h3>IDE Luna Wizard</h3>
+        <p>Editor de código amigable con resaltado de sintaxis en español y ejecución en un clic.</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <span class="card-icon">⚡</span>
+        <h3>REPL Interactivo</h3>
+        <p>Consola interactiva para experimentar con Selene línea por línea.</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <span class="card-icon">🎨</span>
+        <h3>Subsistema Magia</h3>
+        <p>Ventana gráfica integrada para dibujar con comandos en español.</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <span class="card-icon">📚</span>
+        <h3>Ejemplos Incluidos</h3>
+        <p>Colección de programas de ejemplo para aprender con código real.</p>
+      </div>
+    </div>
+
+    <!-- Requisitos del sistema -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:3rem;" class="grid-req">
+      <div>
+        <h3 style="font-size:1.1rem;margin-bottom:1rem;color:var(--primary);">✅ Requisitos del Sistema</h3>
+        <ul class="requirement-list">
+          <li>Windows 10 o Windows 11</li>
+          <li>Procesador: 1 GHz o superior</li>
+          <li>RAM: 512 MB mínimo (1 GB recomendado)</li>
+          <li>Espacio en disco: 200 MB libres</li>
+          <li>Conexión a internet: No requerida</li>
+          <li>Permiso de administrador: Para instalación</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-size:1.1rem;margin-bottom:1rem;color:var(--primary);">ℹ️ Incluido en el Paquete</h3>
+        <ul class="requirement-list">
+          <li>Intérprete Selene 2.0</li>
+          <li>IDE Luna Wizard</li>
+          <li>Subsistema gráfico Magia</li>
+          <li>Documentación offline</li>
+          <li>Ejemplos de código (20+)</li>
+          <li>Iconos y accesos directos</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Guía de instalación -->
+    <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:1.5rem;color:var(--primary);">📋 Cómo Instalar</h2>
+
+    <div class="step-install">
+      <div class="step-num">1</div>
+      <div>
+        <h4 style="margin-bottom:.25rem;">Descarga el instalador</h4>
+        <p style="color:var(--text-muted);font-size:.92rem;">Haz clic en el botón "Descargar Selene-Setup.exe" de arriba. El archivo pesa aproximadamente 45 MB.</p>
+      </div>
+    </div>
+
+    <div class="step-install">
+      <div class="step-num">2</div>
+      <div>
+        <h4 style="margin-bottom:.25rem;">Ejecuta el instalador</h4>
+        <p style="color:var(--text-muted);font-size:.92rem;">Haz doble clic en <code>Selene-Setup.exe</code>. Si Windows muestra una advertencia de SmartScreen, haz clic en "Más información" → "Ejecutar de todas formas".</p>
+      </div>
+    </div>
+
+    <div class="step-install">
+      <div class="step-num">3</div>
+      <div>
+        <h4 style="margin-bottom:.25rem;">Sigue el asistente de instalación</h4>
+        <p style="color:var(--text-muted);font-size:.92rem;">El asistente te guiará por el proceso. Puedes elegir la carpeta de instalación o usar la predeterminada. El proceso dura menos de 2 minutos.</p>
+      </div>
+    </div>
+
+    <div class="step-install">
+      <div class="step-num">4</div>
+      <div>
+        <h4 style="margin-bottom:.25rem;">¡Abre Luna Wizard y empieza!</h4>
+        <p style="color:var(--text-muted);font-size:.92rem;">Busca el icono "Luna Wizard" en el escritorio o en el menú Inicio. Escribe tu primer <code>muestra "Hola"</code> y presiona Ejecutar.</p>
+      </div>
+    </div>
+
+    <div class="info-box tip" style="margin-top:1.5rem;">
+      <span class="info-box-icon">💡</span>
+      <div class="info-box-body"><p>También puedes usar Selene desde la terminal escribiendo <code>selene</code> (para el REPL) o <code>selene archivo.se</code> (para ejecutar un script).</p></div>
+    </div>
+
+    <!-- Versiones anteriores y notas -->
+    <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border);">
+      <h3 style="font-size:1.1rem;margin-bottom:1rem;">📅 Historial de Versiones</h3>
+      <table class="ref-table">
+        <thead><tr><th>Versión</th><th>Fecha</th><th>Estado</th><th>Nota</th></tr></thead>
+        <tbody>
+          <tr><td><strong>2.0</strong></td><td>Abril 2026</td><td><span class="badge badge-available">Actual</span></td><td>Mapas, herencia, nuevos modos</td></tr>
+          <tr><td>1.5</td><td>Enero 2026</td><td><span class="badge badge-soon" style="background:#E2E8F0;color:#64748B;">Anterior</span></td><td>Primer lanzamiento público</td></tr>
+          <tr><td>1.0 Beta</td><td>Nov 2025</td><td><span class="badge badge-soon" style="background:#E2E8F0;color:#64748B;">Beta</span></td><td>Versión interna de pruebas</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Otras plataformas -->
+    <div style="margin-top:2.5rem;text-align:center;background:linear-gradient(135deg,#F8FAFC,#EEF2FF);border-radius:var(--radius-xl);padding:2rem;">
+      <h3 style="margin-bottom:.5rem;">¿Usas macOS o Linux?</h3>
+      <p style="color:var(--text-muted);max-width:480px;margin:0 auto 1.25rem;">Seguimos trabajando en soporte para otras plataformas. Mientras tanto, puedes usar el <strong>Curso Interactivo</strong> en el navegador sin instalar nada.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="curso.html" class="btn btn-success">📚 Ir al Curso Online</a>
+        <a href="#" class="btn btn-outline">🔔 Notificarme cuando salga</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand"><div class="logo">🌙 Selene</div><p>Descarga gratuita. Sin sorpresas.</p></div>
+    <div class="footer-col"><h4>Recursos</h4><ul><li><a href="curso.html">Curso</a></li><li><a href="documentacion.html">Documentación</a></li><li><a href="ayuda.html">Ayuda y FAQs</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Selene — SELENE: Structured Easy Language for Expressive Natural Encoding</p></div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+function simulateDownload(e) {
+  e.preventDefault();
+  const progress = document.getElementById('download-progress');
+  const bar = document.getElementById('dl-bar');
+  progress.style.display = 'block';
+  let pct = 0;
+  const interval = setInterval(() => {
+    pct = Math.min(pct + Math.random() * 8, 100);
+    bar.style.width = pct + '%';
+    if (pct >= 100) {
+      clearInterval(interval);
+      progress.innerHTML = '<div style="color:var(--success);font-weight:700;font-size:1.05rem;">✅ ¡Descarga simulada completada!</div><p style="font-size:.85rem;color:var(--text-muted);margin-top:.4rem;">Nota: El instalador real estará disponible cuando el proyecto esté listo. Por ahora puedes usar el <a href="curso.html">Curso Online</a>.</p>';
+    }
+  }, 120);
+}
+</script>
+</body>
+</html>
